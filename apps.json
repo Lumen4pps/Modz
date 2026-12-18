@@ -24,18 +24,17 @@
  "apps": [
   {
    "n": "Adobe Lightroom",
-   "i": "data:image/webp;base64,UklGRmYCAABXRUJQVlA4IFoCAADwEQCdASp4AHgAPjEYiUMiIaEVTnQAIAMEsYBK8/wDU6+6fi1ht3InD/9h+yvfmf4BuAP0i/WP3af5n0x38A9ADrAP4B/ruts8mDVbywCf4HqXd3d2moqlMzKoOotwgapXWB4R+gVrB7WM8DhRt8RoJ+Vo/qaZS2a+647i4fG2b53SCGv9NW4wRpnTJHK4mVVVVVVVVVVUIAD+/Z2vvV0l0rjv9BeUeV8DADhII6/yFlDAZ5sb0H3ItLPCZGs6y4nI3nSGF9brL15v6ZH3lTV9HP8eL/x4gbSxnD58WrCAeGvlWF4/BtY5EVEft93MiCSn8I1d/7cyzfjf/xsjTGFk/IEteIsDq6OkQuSYPsDgpAK++Ivmm+0mlwUq8YnWwv8g999uDX7x6oV+y6oWD9JogrNvIlqjX/sext//rWi/9MSzql/XSVi9Ai1vJ/8cKTdChkQOG9c4EeiGdRzvmhOxP405SGZ/cvsN0XT6ach5yz32JYLphvNX22563LlYh4LLOeG3fy0N0OUQiylYG/+NqXp1I2WCGo5UT5SFV3czbKQG0UZGTDYOQzyJU4hTXf+S5M6jgzf4k1yDSDX6JjDiSr8p/FwHIk5p+8gyCgX/AWGVM8+IH5YQiL289l/GT2VDvq/UZTA/zBFqqJ7rGS0lALwibPYowlyz295HeWB0eF/jqUntJbB+VP6fPbj5JoGAR7AfwQI5AY5QLGF9ZYj8ufduATNb4vrkpnHBktOTOdtdBdMoog8p5i5yn2Bt6gYNfPQIrltWJ24ddd5mgEj24mUZ0I6JgAAAAA==",
    "c": "#4aa3ff",
    "p": [
-    "apk",
-    "ipa"
+    "apk"
    ],
    "l": {
-    "ipa": "https://apps.apple.com/app/id878783582",
-    "apk": "https://play.google.com/store/apps/details?id=com.adobe.lrmobile"
+    "apk": "https://play.google.com/store/apps/details?id=com.adobe.lrmobile",
+    "ipa": "https://apps.apple.com/app/id878783582"
    },
    "en": "Edit and organize photos with powerful tools.",
-   "si": "බලවත් මෙවලම් වලින් ඡායාරූප edit කර සංවිධානය කරන්න."
+   "si": "බලවත් මෙවලම් වලින් ඡායාරූප edit කර සංවිධානය කරන්න.",
+   "i": "data:image/webp;base64,UklGRmYCAABXRUJQVlA4IFoCAADwEQCdASp4AHgAPjEYiUMiIaEVTnQAIAMEsYBK8/wDU6+6fi1ht3InD/9h+yvfmf4BuAP0i/WP3af5n0x38A9ADrAP4B/ruts8mDVbywCf4HqXd3d2moqlMzKoOotwgapXWB4R+gVrB7WM8DhRt8RoJ+Vo/qaZS2a+647i4fG2b53SCGv9NW4wRpnTJHK4mVVVVVVVVVVUIAD+/Z2vvV0l0rjv9BeUeV8DADhII6/yFlDAZ5sb0H3ItLPCZGs6y4nI3nSGF9brL15v6ZH3lTV9HP8eL/x4gbSxnD58WrCAeGvlWF4/BtY5EVEft93MiCSn8I1d/7cyzfjf/xsjTGFk/IEteIsDq6OkQuSYPsDgpAK++Ivmm+0mlwUq8YnWwv8g999uDX7x6oV+y6oWD9JogrNvIlqjX/sext//rWi/9MSzql/XSVi9Ai1vJ/8cKTdChkQOG9c4EeiGdRzvmhOxP405SGZ/cvsN0XT6ach5yz32JYLphvNX22563LlYh4LLOeG3fy0N0OUQiylYG/+NqXp1I2WCGo5UT5SFV3czbKQG0UZGTDYOQzyJU4hTXf+S5M6jgzf4k1yDSDX6JjDiSr8p/FwHIk5p+8gyCgX/AWGVM8+IH5YQiL289l/GT2VDvq/UZTA/zBFqqJ7rGS0lALwibPYowlyz295HeWB0eF/jqUntJbB+VP6fPbj5JoGAR7AfwQI5AY5QLGF9ZYj8ufduATNb4vrkpnHBktOTOdtdBdMoog8p5i5yn2Bt6gYNfPQIrltWJ24ddd5mgEj24mUZ0I6JgAAAAA=="
   },
   {
    "n": "CapCut",
