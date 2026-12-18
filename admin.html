@@ -74,10 +74,10 @@ img[hidden]{display:none!important}#nprev{max-width:100%;max-height:200px;border
 <label for="f-en">English description</label><textarea id="f-en" rows="2"></textarea>
 <label for="f-is">ස්ථාපනය කරන හැටි (සිංහල)</label><textarea id="f-is" rows="4"></textarea>
 <label for="f-ie">Install instructions (English)</label><textarea id="f-ie" rows="4"></textarea>
-<label>Platforms</label>
+<label>Platforms (ඇප් එක තියෙන ඒවා විතරක් තෝරන්න)</label>
 <span class="ck"><input type="checkbox" id="f-pa">Android</span><span class="ck"><input type="checkbox" id="f-pi">iOS</span>
-<label for="f-apk">Android link</label><input id="f-apk" inputmode="url">
-<label for="f-ipa">iOS link</label><input id="f-ipa" inputmode="url">
+<div id="w-apk"><label for="f-apk">Android link</label><input id="f-apk" inputmode="url"></div>
+<div id="w-ipa"><label for="f-ipa">iOS link</label><input id="f-ipa" inputmode="url"></div>
 <label for="f-web">Website link</label><input id="f-web" inputmode="url">
 <div class="row"><button id="ok">ඇප් එක තබාගන්න</button><button class="g" id="cancel">අවලංගු කරන්න</button></div>
 </section>
@@ -118,10 +118,10 @@ $('load').onclick=async()=>{
 };
 
 function openForm(i){
-  ed=i;const a=i>=0?D.apps[i]:{n:'',c:'#7a5cff',en:'',si:'',p:[],l:{}};
+  ed=i;const a=i>=0?D.apps[i]:{n:'',c:'#7a5cff',en:'',si:'',p:['apk','ipa'],l:{}};
   $('ftitle').textContent=i>=0?a.n:'අලුත් ඇප්';
   $('f-n').value=a.n;$('f-c').value=a.c;$('f-si').value=a.si;$('f-en').value=a.en;$('f-is').value=a.is||'';$('f-ie').value=a.ie||'';
-  $('f-pa').checked=a.p.includes('apk');$('f-pi').checked=a.p.includes('ipa');
+  $('f-pa').checked=a.p.includes('apk');$('f-pi').checked=a.p.includes('ipa');sync();
   $('f-apk').value=a.l.apk||'';$('f-ipa').value=a.l.ipa||'';$('f-web').value=a.l.web||'';
   ic=a.i||'';$('prev').src=ic;$('prev').hidden=!ic;$('f-file').value='';
   $('form').hidden=false;$('form').scrollIntoView({behavior:'smooth'});
@@ -141,7 +141,7 @@ $('f-file').onchange=e=>{
 
 $('ok').onclick=()=>{
   const n=$('f-n').value.trim();if(!n){say('ඇප් එකේ නම ඇතුළත් කරන්න.',1);return}
-  const l={};[['apk','f-apk'],['ipa','f-ipa'],['web','f-web']].forEach(([k,id])=>{const v=$(id).value.trim();if(v)l[k]=v});
+  const l={};[['apk','f-apk'],['ipa','f-ipa'],['web','f-web']].forEach(([k,id])=>{const v=$(id).value.trim();if(v&&(k==='web'||$(k==='apk'?'f-pa':'f-pi').checked))l[k]=v});
   const p=[];if($('f-pa').checked)p.push('apk');if($('f-pi').checked)p.push('ipa');
   const a={n,c:$('f-c').value,p,l,en:$('f-en').value.trim(),si:$('f-si').value.trim()};
   if(ic)a.i=ic;const is=$('f-is').value.trim(),ie=$('f-ie').value.trim();if(is)a.is=is;if(ie)a.ie=ie;
@@ -165,6 +165,8 @@ $('save').onclick=async()=>{
     sha=j.content.sha;dirty=false;say('Save වුණා. විනාඩියකින් site එකේ පේනවා.')}
   catch(e){say('Save කරන්න බැරි වුණා: '+e.message,1)}
 };
+function sync(){$('w-apk').hidden=!$('f-pa').checked;$('w-ipa').hidden=!$('f-pi').checked}
+$('f-pa').onchange=$('f-pi').onchange=sync;
 const pend={};let ned=-1,nm='';
 const today=()=>new Date().toLocaleDateString('sv');
 function nOpen(i){ned=i;const p=i>=0?D.news[i]:{t:'',x:'',d:today(),m:''};

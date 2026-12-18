@@ -137,7 +137,7 @@ function render(){
   $('news').innerHTML=`<h2>${u.news}</h2>`+NEWS.slice(0,5).map(p=>`<article class="post glass">${p.m?`<img src="${esc(p.m)}" alt="" loading="lazy">`:''}<h3>${esc(p.t)}</h3><time>${esc(p.d)}</time><p>${esc(p.x)}</p></article>`).join('');
   $('apps').innerHTML=list.length?list.map(a=>
     `<article class="card glass" style="--c:${a.c}"><div class="ico${a.i?' has':''}" aria-hidden="true">${a.i?`<img src="${a.i}" alt="" width="52" height="52">`:a.n[0]}</div>
-     <h3>${a.n}</h3><p>${a[lang]}</p>${ins(a)?`<details class="how"><summary>${u.how}</summary><div>${esc(ins(a))}</div></details>`:''}     <div class="dls">${Object.entries(a.l).map(([k,url])=>`<a class="dl ${k}" href="${url}" target="_blank" rel="noopener">${LBL[k]}</a>`).join('')}</div></article>`).join('')
+     <h3>${a.n}</h3><p>${a[lang]}</p>${ins(a)?`<details class="how"><summary>${u.how}</summary><div>${esc(ins(a))}</div></details>`:''}     <div class="dls">${Object.entries(a.l).filter(([k,u])=>u&&(k==='web'||a.p.includes(k))).map(([k,url])=>`<a class="dl ${k}" href="${url}" target="_blank" rel="noopener">${LBL[k]}</a>`).join('')}</div></article>`).join('')
     :`<p class="empty">${u.none}</p>`;
 }
 document.addEventListener('click',e=>{
