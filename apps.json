@@ -1,0 +1,113 @@
+{
+ "social": [
+  {
+   "n": "Facebook",
+   "u": "#"
+  },
+  {
+   "n": "YouTube",
+   "u": "#"
+  },
+  {
+   "n": "TikTok",
+   "u": "#"
+  },
+  {
+   "n": "Instagram",
+   "u": "#"
+  },
+  {
+   "n": "Telegram",
+   "u": "#"
+  }
+ ],
+ "apps": [
+  {
+   "n": "Adobe Lightroom",
+   "i": "data:image/webp;base64,UklGRmYCAABXRUJQVlA4IFoCAADwEQCdASp4AHgAPjEYiUMiIaEVTnQAIAMEsYBK8/wDU6+6fi1ht3InD/9h+yvfmf4BuAP0i/WP3af5n0x38A9ADrAP4B/ruts8mDVbywCf4HqXd3d2moqlMzKoOotwgapXWB4R+gVrB7WM8DhRt8RoJ+Vo/qaZS2a+647i4fG2b53SCGv9NW4wRpnTJHK4mVVVVVVVVVVUIAD+/Z2vvV0l0rjv9BeUeV8DADhII6/yFlDAZ5sb0H3ItLPCZGs6y4nI3nSGF9brL15v6ZH3lTV9HP8eL/x4gbSxnD58WrCAeGvlWF4/BtY5EVEft93MiCSn8I1d/7cyzfjf/xsjTGFk/IEteIsDq6OkQuSYPsDgpAK++Ivmm+0mlwUq8YnWwv8g999uDX7x6oV+y6oWD9JogrNvIlqjX/sext//rWi/9MSzql/XSVi9Ai1vJ/8cKTdChkQOG9c4EeiGdRzvmhOxP405SGZ/cvsN0XT6ach5yz32JYLphvNX22563LlYh4LLOeG3fy0N0OUQiylYG/+NqXp1I2WCGo5UT5SFV3czbKQG0UZGTDYOQzyJU4hTXf+S5M6jgzf4k1yDSDX6JjDiSr8p/FwHIk5p+8gyCgX/AWGVM8+IH5YQiL289l/GT2VDvq/UZTA/zBFqqJ7rGS0lALwibPYowlyz295HeWB0eF/jqUntJbB+VP6fPbj5JoGAR7AfwQI5AY5QLGF9ZYj8ufduATNb4vrkpnHBktOTOdtdBdMoog8p5i5yn2Bt6gYNfPQIrltWJ24ddd5mgEj24mUZ0I6JgAAAAA==",
+   "c": "#4aa3ff",
+   "p": [
+    "apk",
+    "ipa"
+   ],
+   "l": {
+    "ipa": "https://apps.apple.com/app/id878783582",
+    "apk": "https://play.google.com/store/apps/details?id=com.adobe.lrmobile"
+   },
+   "en": "Edit and organize photos with powerful tools.",
+   "si": "බලවත් මෙවලම් වලින් ඡායාරූප edit කර සංවිධානය කරන්න."
+  },
+  {
+   "n": "CapCut",
+   "i": "data:image/webp;base64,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",
+   "c": "#9b6bff",
+   "p": [
+    "apk",
+    "ipa"
+   ],
+   "l": {
+    "ipa": "https://apps.apple.com/app/id1500855883",
+    "apk": "https://play.google.com/store/apps/details?id=com.lemon.lvoverseas"
+   },
+   "en": "Video editor with templates and effects.",
+   "si": "template සහ effects සහිත වීඩියෝ editor එක."
+  },
+  {
+   "n": "Netflix",
+   "i": "data:image/webp;base64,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",
+   "c": "#ff5a6e",
+   "p": [
+    "apk",
+    "ipa"
+   ],
+   "l": {
+    "ipa": "https://apps.apple.com/app/id363590051",
+    "apk": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient"
+   },
+   "en": "Watch shows and movies. Account required.",
+   "si": "සත්‍රූපවාහිනී සහ චිත්‍රපට නරඹන්න. ගිණුමක් අවශ්‍යයි."
+  },
+  {
+   "n": "Spotify",
+   "i": "data:image/webp;base64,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",
+   "c": "#3ddc97",
+   "p": [
+    "apk",
+    "ipa"
+   ],
+   "l": {
+    "ipa": "https://apps.apple.com/app/id324684580",
+    "apk": "https://play.google.com/store/apps/details?id=com.spotify.music"
+   },
+   "en": "Stream music and podcasts.",
+   "si": "ගීත සහ podcast සජීවීව අසන්න."
+  },
+  {
+   "n": "TikTok",
+   "i": "data:image/webp;base64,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",
+   "c": "#5be1ff",
+   "p": [
+    "apk",
+    "ipa"
+   ],
+   "l": {
+    "ipa": "https://apps.apple.com/app/id835599320",
+    "apk": "https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically"
+   },
+   "en": "Watch and share short videos.",
+   "si": "කෙටි වීඩියෝ නරඹා බෙදාගන්න."
+  },
+  {
+   "n": "LiveContainer",
+   "c": "#a875ff",
+   "p": [
+    "ipa"
+   ],
+   "l": {
+    "web": "https://github.com/LiveContainer/LiveContainer"
+   },
+   "en": "Open-source iOS app launcher. Official GitHub page.",
+   "si": "open-source iOS app launcher එකක්. නිල GitHub page එක."
+  }
+ ]
+}
