@@ -26,6 +26,7 @@ button.r{background:#ff5a6e;color:#fff;padding:8px 12px}
 .ic img,#prev{width:100%;height:100%;display:block}
 #prev{width:64px;height:64px;border-radius:16px;margin-top:8px}
 #msg{position:sticky;bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:20px}
+img[hidden]{display:none!important}#nprev{max-width:100%;max-height:200px;border-radius:12px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -42,6 +43,22 @@ button.r{background:#ff5a6e;color:#fff;padding:8px 12px}
 </section>
 
 <section class="c">
+<h2>New Updates (පෝස්ට්)</h2>
+<div id="nlist"></div>
+<div class="row"><button id="nadd">පෝස්ට් එකක් දාන්න</button></div>
+</section>
+
+<section class="c" id="nform" hidden>
+<h2>පෝස්ට් එක</h2>
+<label for="n-t">මාතෘකාව</label><input id="n-t">
+<label for="n-x">විස්තරය</label><textarea id="n-x" rows="5"></textarea>
+<label for="n-d">දිනය</label><input id="n-d" type="date">
+<label for="n-file">Image එක (අවශ්‍ය නම් විතරක්)</label><input id="n-file" type="file" accept="image/*">
+<img id="nprev" alt="" hidden>
+<div class="row"><button id="nok">පෝස්ට් එක තබාගන්න</button><button class="g" id="ncancel">අවලංගු කරන්න</button></div>
+</section>
+
+<section class="c">
 <h2>ඇප්</h2>
 <div id="list"></div>
 <div class="row"><button id="add">ඇප් එකතු කරන්න</button><button id="save">GitHub එකට Save කරන්න</button></div>
@@ -55,10 +72,12 @@ button.r{background:#ff5a6e;color:#fff;padding:8px 12px}
 <label for="f-c">Icon පසුබිම් වර්ණය (icon නැතිනම් පෙන්නන්නේ මේක)</label><input id="f-c" type="color" value="#7a5cff">
 <label for="f-si">සිංහල විස්තරය</label><textarea id="f-si" rows="2"></textarea>
 <label for="f-en">English description</label><textarea id="f-en" rows="2"></textarea>
+<label for="f-is">ස්ථාපනය කරන හැටි (සිංහල)</label><textarea id="f-is" rows="4"></textarea>
+<label for="f-ie">Install instructions (English)</label><textarea id="f-ie" rows="4"></textarea>
 <label>Platforms</label>
 <span class="ck"><input type="checkbox" id="f-pa">Android</span><span class="ck"><input type="checkbox" id="f-pi">iOS</span>
-<label for="f-apk">Google Play link</label><input id="f-apk" inputmode="url">
-<label for="f-ipa">App Store link</label><input id="f-ipa" inputmode="url">
+<label for="f-apk">Android link</label><input id="f-apk" inputmode="url">
+<label for="f-ipa">iOS link</label><input id="f-ipa" inputmode="url">
 <label for="f-web">Website link</label><input id="f-web" inputmode="url">
 <div class="row"><button id="ok">ඇප් එක තබාගන්න</button><button class="g" id="cancel">අවලංගු කරන්න</button></div>
 </section>
@@ -80,27 +99,28 @@ try{K.forEach(k=>{const v=localStorage.getItem('la-'+k);if(v)$(k).value=v})}catc
 
 const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 const enc=s=>{let b='';new TextEncoder().encode(s).forEach(c=>b+=String.fromCharCode(c));return btoa(b)};
-const api=(m,b)=>{
-  const u='https://api.github.com/repos/'+$('owner').value.trim()+'/'+$('repo').value.trim()+'/contents/apps.json'+(m==='GET'?'?ref='+encodeURIComponent($('branch').value.trim()):'');
+const api=(m,b,p)=>{
+  const u='https://api.github.com/repos/'+$('owner').value.trim()+'/'+$('repo').value.trim()+'/contents/'+(p||'apps.json')+(m==='GET'?'?ref='+encodeURIComponent($('branch').value.trim()):'');
   return fetch(u,{method:m,headers:{Authorization:'Bearer '+$('token').value.trim(),Accept:'application/vnd.github+json'},body:b?JSON.stringify(b):undefined})
    .then(async r=>{const j=await r.json();if(!r.ok)throw new Error(j.message||r.status);return j});
 };
 
 function draw(){
   $('list').innerHTML=D.apps.map((a,i)=>'<div class="app"><div class="ic" style="background:'+esc(a.c)+'">'+(a.i?'<img src="'+esc(a.i)+'" alt="">':esc(a.n[0]))+'</div><b>'+esc(a.n)+'</b><button class="g" data-e="'+i+'">Edit</button><button class="g" data-u="'+i+'" aria-label="උඩට">↑</button><button class="r" data-d="'+i+'">මකන්න</button></div>').join('')||'<p>ඇප් කිසිවක් නැහැ.</p>';
+  $('nlist').innerHTML=(D.news||[]).map((n,i)=>'<div class="app"><b>'+esc(n.t)+'<br><small>'+esc(n.d)+'</small></b><button class="g" data-ne="'+i+'">Edit</button><button class="r" data-nd="'+i+'">මකන්න</button></div>').join('')||'<p>පෝස්ට් කිසිවක් නැහැ.</p>';
   $('soc').innerHTML=D.social.map((s,i)=>'<label>'+esc(s.n)+'</label><input data-s="'+i+'" value="'+esc(s.u==='#'?'':s.u)+'" inputmode="url">').join('');
 }
 
 $('load').onclick=async()=>{
   try{K.forEach(k=>localStorage.setItem('la-'+k,$(k).value.trim()))}catch(e){}
-  try{say('Load වෙමින්…');const j=await api('GET');sha=j.sha;D=JSON.parse(dec(j.content));D.apps=D.apps||[];D.social=D.social||[];dirty=false;draw();say('Load වුණා. ඇප් '+D.apps.length+'ක් තියෙනවා.')}
+  try{say('Load වෙමින්…');const j=await api('GET');sha=j.sha;D=JSON.parse(dec(j.content));D.apps=D.apps||[];D.social=D.social||[];D.news=D.news||[];dirty=false;draw();say('Load වුණා. ඇප් '+D.apps.length+'ක් තියෙනවා.')}
   catch(e){say('Load කරන්න බැරි වුණා: '+e.message,1)}
 };
 
 function openForm(i){
   ed=i;const a=i>=0?D.apps[i]:{n:'',c:'#7a5cff',en:'',si:'',p:[],l:{}};
   $('ftitle').textContent=i>=0?a.n:'අලුත් ඇප්';
-  $('f-n').value=a.n;$('f-c').value=a.c;$('f-si').value=a.si;$('f-en').value=a.en;
+  $('f-n').value=a.n;$('f-c').value=a.c;$('f-si').value=a.si;$('f-en').value=a.en;$('f-is').value=a.is||'';$('f-ie').value=a.ie||'';
   $('f-pa').checked=a.p.includes('apk');$('f-pi').checked=a.p.includes('ipa');
   $('f-apk').value=a.l.apk||'';$('f-ipa').value=a.l.ipa||'';$('f-web').value=a.l.web||'';
   ic=a.i||'';$('prev').src=ic;$('prev').hidden=!ic;$('f-file').value='';
@@ -124,7 +144,7 @@ $('ok').onclick=()=>{
   const l={};[['apk','f-apk'],['ipa','f-ipa'],['web','f-web']].forEach(([k,id])=>{const v=$(id).value.trim();if(v)l[k]=v});
   const p=[];if($('f-pa').checked)p.push('apk');if($('f-pi').checked)p.push('ipa');
   const a={n,c:$('f-c').value,p,l,en:$('f-en').value.trim(),si:$('f-si').value.trim()};
-  if(ic)a.i=ic;
+  if(ic)a.i=ic;const is=$('f-is').value.trim(),ie=$('f-ie').value.trim();if(is)a.is=is;if(ie)a.ie=ie;
   if(ed>=0)D.apps[ed]=a;else D.apps.push(a);
   dirty=true;$('form').hidden=true;draw();say('ඇප් එක තබාගත්තා. දැන් "GitHub එකට Save කරන්න" ඔබන්න.');
 };
@@ -140,10 +160,35 @@ $('soc').oninput=e=>{const i=e.target.dataset.s;if(i!=null){D.social[+i].u=e.tar
 $('save').onclick=async()=>{
   if(!sha){say('මුලින්ම "Load කරන්න" ඔබන්න.',1);return}
   try{say('Save වෙමින්…');
+    for(const [p,u] of Object.entries(pend)){if(!(D.news||[]).some(n=>n.m===p))continue;await api('PUT',{message:'Add image',content:u.split(',')[1],branch:$('branch').value.trim()},p);delete pend[p]}
     const j=await api('PUT',{message:'Update apps',content:enc(JSON.stringify(D,null,1)),sha,branch:$('branch').value.trim()});
     sha=j.content.sha;dirty=false;say('Save වුණා. විනාඩියකින් site එකේ පේනවා.')}
   catch(e){say('Save කරන්න බැරි වුණා: '+e.message,1)}
 };
+const pend={};let ned=-1,nm='';
+const today=()=>new Date().toLocaleDateString('sv');
+function nOpen(i){ned=i;const p=i>=0?D.news[i]:{t:'',x:'',d:today(),m:''};
+  $('n-t').value=p.t;$('n-x').value=p.x;$('n-d').value=p.d;$('n-file').value='';nm=p.m||'';
+  if(nm)$('nprev').src=pend[nm]||nm;$('nprev').hidden=!nm;
+  $('nform').hidden=false;$('nform').scrollIntoView({behavior:'smooth'})}
+$('nadd').onclick=()=>nOpen(-1);
+$('ncancel').onclick=()=>{$('nform').hidden=true};
+$('n-file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;const im=new Image();
+  im.onload=()=>{const w=Math.min(800,im.width),h=Math.round(im.height*w/im.width),c=document.createElement('canvas');c.width=w;c.height=h;
+    c.getContext('2d').drawImage(im,0,0,w,h);
+    let u=c.toDataURL('image/webp',.82),x='webp';if(!u.startsWith('data:image/webp')){u=c.toDataURL('image/jpeg',.82);x='jpg'}
+    nm='img/'+Date.now().toString(36)+'.'+x;pend[nm]=u;$('nprev').src=u;$('nprev').hidden=false};
+  im.onerror=()=>say('ඒ image එක කියවන්න බැරි වුණා.',1);
+  im.src=URL.createObjectURL(f)};
+$('nok').onclick=()=>{
+  const t=$('n-t').value.trim();if(!t){say('පෝස්ට් එකේ මාතෘකාව ඇතුළත් කරන්න.',1);return}
+  const p={d:$('n-d').value||today(),t,x:$('n-x').value.trim()};if(nm)p.m=nm;
+  D.news=D.news||[];if(ned>=0)D.news[ned]=p;else D.news.unshift(p);
+  dirty=true;$('nform').hidden=true;draw();say('පෝස්ට් එක තබාගත්තා. දැන් "GitHub එකට Save කරන්න" ඔබන්න.')};
+$('nlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.ne!=null)nOpen(+d.ne);
+  if(d.nd!=null&&confirm('මේ පෝස්ට් එක මකන්නද?')){D.news.splice(+d.nd,1);dirty=true;draw()}};
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 </script>
 </body>
